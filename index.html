@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>স্বপ্ন সারথী যুব সংঘ</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyCdS-Snord0FLr8_3ewc20PS-RVXd1jAyw",
+    authDomain: "eid-47af4.firebaseapp.com",
+    databaseURL: "https://eid-47af4-default-rtdb.firebaseio.com",
+    projectId: "eid-47af4",
+    storageBucket: "eid-47af4.firebasestorage.app",
+    messagingSenderId: "393992662556",
+    appId: "1:393992662556:web:08b70133ca4d6cd6eeb9d9",
+    measurementId: "G-L9XN2G6CB0"
+  };
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  window._firebaseDb = db;
+  window._firebaseRef = ref;
+  window._firebaseSet = set;
+  window._firebaseReady = true;
+  onValue(ref(db, 'swapno_sarthi/data'), (snap) => {
+    const data = snap.val();
+    if (data && window._onFirebaseData) window._onFirebaseData(data);
+  });
+</script>
+
+<style>
+  :root {
+    /* ── ক্রিম বাদামি থিম ── */
+    --bg:          #fdf6ec;
+    --bg-card:     #fff8f0;
+    --bg-body:     #f5ede0;
+    --text:        #2c1810;
+    --text-mid:    #6b3a2a;
+    --text-light:  #b07050;
+    --accent:      #c0641a;
+    --accent2:     #e07830;
+    --accent-light:#f5c49a;
+    --border:      #e8c9a8;
+    --border-dark: #c9a070;
+    --paid:        #b05010;
+    --paid-bg:     #fff3e8;
+    --paid-border: #f0b880;
+    --header1:     #3e1f0d;
+    --header2:     #6b3010;
+    --header3:     #c0641a;
+    --stats-bg:    #5a2a0e;
+    --shadow:      rgba(62,31,13,0.18);
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background: linear-gradient(155deg, #3e1f0d 0%, #6b3010 30%, #c0641a 70%, #e8a060 100%);
+    min-height: 100vh;
+    padding: 16px;
+  }
+
+  /* ══════════════════════════
+     SOUROV FLOATING ANIMATION
+  ══════════════════════════ */
+  #sourov-float {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    font-family: 'Rozha One', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--accent);
+    text-shadow: 0 2px 12px rgba(192,100,26,0.5), 0 0 30px rgba(224,120,48,0.3);
+    white-space: nowrap;
+    user-select: none;
+    filter: drop-shadow(0 2px 6px rgba(192,100,26,0.4));
+    letter-spacing: 2px;
+  }
+
+  /* individual letter spans for wave effect */
+  #sourov-float span {
+    display: inline-block;
+    animation: letterWave 1.4s ease-in-out infinite;
+  }
+  #sourov-float span:nth-child(1) { animation-delay: 0s; }
+  #sourov-float span:nth-child(2) { animation-delay: 0.1s; }
+  #sourov-float span:nth-child(3) { animation-delay: 0.2s; }
+  #sourov-float span:nth-child(4) { animation-delay: 0.3s; }
+  #sourov-float span:nth-child(5) { animation-delay: 0.4s; }
+  #sourov-float span:nth-child(6) { animation-delay: 0.5s; }
+  #sourov-float span:nth-child(7) { animation-delay: 0.6s; }
+  #sourov-float span:nth-child(8) { animation-delay: 0.7s; }
+  #sourov-float span:nth-child(9) { animation-delay: 0.8s; }
+  #sourov-float span:nth-child(10){ animation-delay: 0.9s; }
+  #sourov-float span:nth-child(11){ animation-delay: 1.0s; }
+  #sourov-float span:nth-child(12){ animation-delay: 1.1s; }
+  #sourov-float span:nth-child(13){ animation-delay: 1.2s; }
+  #sourov-float span:nth-child(14){ animation-delay: 1.3s; }
+
+  @keyframes letterWave {
+    0%,100% { transform: translateY(0) rotate(0deg); color: var(--accent); }
+    25%      { transform: translateY(-8px) rotate(-4deg); color: #e07830; }
+    50%      { transform: translateY(-14px) rotate(2deg); color: #c0641a; }
+    75%      { transform: translateY(-6px) rotate(-2deg); color: #a04010; }
+  }
+
+  /* trailing star particles */
+  .sourov-star {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9997;
+    font-size: 12px;
+    animation: starFade 0.8s ease-out forwards;
+  }
+  @keyframes starFade {
+    0%   { opacity: 1; transform: scale(1) translateY(0); }
+    100% { opacity: 0; transform: scale(0.3) translateY(-20px); }
+  }
+
+  /* ── TOAST ── */
+  #save-toast {
+    position:fixed; top:14px; left:50%; transform:translateX(-50%) translateY(-70px);
+    background:var(--header1); color:#fdf6ec;
+    padding:9px 26px; border-radius:30px;
+    font-size:13px; font-weight:600;
+    box-shadow:0 6px 24px rgba(0,0,0,0.22);
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+    z-index:9999; pointer-events:none;
+  }
+  #save-toast.show { transform:translateX(-50%) translateY(0); }
+
+  /* ── POPUP ── */
+  .popup-overlay {
+    display:none; position:fixed; inset:0;
+    background:rgba(62,31,13,0.6); backdrop-filter:blur(4px);
+    z-index:10000; align-items:center; justify-content:center;
+  }
+  .popup-overlay.active { display:flex; }
+  .popup-box {
+    background:var(--bg-card); border-radius:20px;
+    padding:32px 28px; max-width:380px; width:90%;
+    box-shadow:0 30px 80px rgba(62,31,13,0.35);
+    animation:popIn .3s cubic-bezier(.34,1.56,.64,1);
+    text-align:center; border:2px solid var(--border);
+  }
+  .popup-icon { font-size:48px; margin-bottom:12px; }
+  .popup-title { font-size:20px; font-weight:700; color:var(--text); margin-bottom:8px; }
+  .popup-msg { font-size:14px; color:var(--text-mid); line-height:1.6; margin-bottom:20px; }
+  .popup-input {
+    width:100%; padding:12px 16px; border:2px solid var(--border);
+    border-radius:10px; font-family:'Hind Siliguri',sans-serif;
+    font-size:15px; outline:none; margin-bottom:16px;
+    background:var(--bg); color:var(--text);
+    transition:border .2s;
+  }
+  .popup-input:focus { border-color:var(--accent); }
+  .popup-btns { display:flex; gap:10px; justify-content:center; }
+  .popup-btn {
+    padding:10px 22px; border:none; border-radius:10px;
+    font-family:'Hind Siliguri',sans-serif; font-size:14px; font-weight:700;
+    cursor:pointer; transition:.2s;
+  }
+  .popup-btn-confirm { background:var(--accent); color:#fff; }
+  .popup-btn-confirm:hover { background:var(--header2); }
+  .popup-btn-cancel { background:var(--border); color:var(--text); }
+  .popup-btn-cancel:hover { background:var(--border-dark); }
+  .popup-btn-danger { background:#c04444; color:#fff; }
+  .popup-btn-danger:hover { background:#a03030; }
+
+  /* ── MODE BAR ── */
+  .mode-bar {
+    max-width:840px; margin:0 auto 10px;
+    display:flex; gap:8px; justify-content:flex-end;
+  }
+  .mode-btn {
+    padding:8px 18px; border:2px solid rgba(255,255,255,0.5);
+    border-radius:30px; background:rgba(255,255,255,0.12);
+    color:#fff; font-family:'Hind Siliguri',sans-serif;
+    font-size:13px; font-weight:700; cursor:pointer;
+    transition:.2s; display:flex; align-items:center; gap:5px;
+  }
+  .mode-btn:hover { background:rgba(255,255,255,0.25); }
+  .mode-btn.active { background:#fdf6ec; color:var(--header1); border-color:#fdf6ec; }
+
+  /* ── CARD ── */
+  .card {
+    max-width:840px; margin:0 auto;
+    background:var(--bg);
+    border-radius:24px;
+    box-shadow:0 20px 70px rgba(62,31,13,0.35), 0 2px 0 rgba(255,255,255,0.6) inset;
+    overflow:hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(140deg, #1a0800 0%, #3e1f0d 30%, #6b3010 65%, #c0641a 100%);
+    padding: 36px 28px 28px;
+    text-align:center; position:relative; overflow:hidden;
+  }
+  .header::before {
+    content:''; position:absolute; top:-60px; right:-60px;
+    width:220px; height:220px; border-radius:50%;
+    background:radial-gradient(circle, rgba(224,160,96,0.2) 0%, transparent 70%);
+  }
+  .header::after {
+    content:''; position:absolute; bottom:-80px; left:-40px;
+    width:200px; height:200px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+  }
+  .header-shine {
+    position:absolute; inset:0;
+    background: repeating-linear-gradient(105deg, transparent 0px, transparent 60px, rgba(255,200,100,0.03) 60px, rgba(255,200,100,0.03) 61px);
+    pointer-events:none;
+  }
+  .moon-ring {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:72px; height:72px; border-radius:50%;
+    background: rgba(255,255,255,0.1);
+    border:2px solid rgba(224,160,96,0.4);
+    margin-bottom:14px; font-size:36px;
+    box-shadow:0 0 0 8px rgba(192,100,26,0.1), 0 8px 28px rgba(0,0,0,0.3);
+    animation:floatMoon 4s ease-in-out infinite;
+    position:relative; z-index:1;
+  }
+  @keyframes floatMoon {
+    0%,100%{transform:translateY(0) rotate(-5deg)}
+    50%{transform:translateY(-9px) rotate(5deg)}
+  }
+  .header-org {
+    font-family:'Rozha One', serif;
+    font-size:32px; color:#fdf6ec;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.4), 0 0 40px rgba(224,160,96,0.5);
+    letter-spacing:1px; position:relative; z-index:1; line-height:1.2;
+  }
+  .header-area { font-size:15px; color:rgba(253,246,236,0.75); margin-top:5px; font-weight:400; position:relative; z-index:1; }
+  .header-divider { width:80px; height:2.5px; background:linear-gradient(90deg, transparent, rgba(224,160,96,0.9), transparent); margin:14px auto; position:relative; z-index:1; }
+  .header-event { font-size:18px; font-weight:700; color:#f5c49a; line-height:1.6; position:relative; z-index:1; }
+  .header-sub { font-size:13px; color:rgba(253,246,236,0.6); margin-top:4px; position:relative; z-index:1; }
+
+  .admin-badge {
+    display:none; position:absolute; top:12px; right:16px; z-index:5;
+    background:rgba(253,246,236,0.15); color:#fdf6ec;
+    padding:4px 12px; border-radius:20px; font-size:11px; font-weight:700;
+    border:1px solid rgba(253,246,236,0.3); letter-spacing:1px;
+  }
+  body.admin-mode .admin-badge { display:inline-block; }
+
+  .fb-status {
+    position:absolute; top:12px; left:16px; z-index:5;
+    font-size:10px; color:rgba(253,246,236,0.6);
+    display:flex; align-items:center; gap:4px;
+  }
+  .fb-dot { width:7px; height:7px; border-radius:50%; background:#aaa; }
+  .fb-dot.online { background:#f5c49a; animation:blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display:flex; justify-content:space-around; align-items:center;
+    background:var(--stats-bg); padding:11px 20px;
+  }
+  .stat { text-align:center; color:#fdf6ec; }
+  .stat-val { font-size:20px; font-weight:700; display:block; line-height:1.1; }
+  .stat-lbl { font-size:10px; opacity:.7; margin-top:1px; }
+  .stat-warm { color:#f5c49a; }
+  .stat-div { width:1px; height:34px; background:rgba(245,196,154,0.3); }
+
+  /* ── CONTROLS ── */
+  .controls {
+    background:var(--bg-card); border-bottom:2px dashed var(--border);
+    padding:12px 16px;
+    display:none; gap:8px; flex-wrap:wrap; align-items:center;
+  }
+  body.admin-mode .controls { display:flex; }
+  .ctrl-input {
+    flex:1; min-width:160px;
+    padding:10px 14px; border:2px solid var(--border); border-radius:10px;
+    font-family:'Hind Siliguri',sans-serif; font-size:15px;
+    background:var(--bg); color:var(--text); outline:none;
+    transition:border .2s, box-shadow .2s;
+  }
+  .ctrl-input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(192,100,26,.15); }
+  .btn {
+    padding:10px 18px; border:none; border-radius:10px;
+    font-family:'Hind Siliguri',sans-serif; font-size:13px; font-weight:700;
+    cursor:pointer; transition:.2s; white-space:nowrap;
+    display:inline-flex; align-items:center; gap:5px;
+  }
+  .btn-add     { background:var(--accent2); color:#fff; box-shadow:0 3px 10px rgba(192,100,26,.35); }
+  .btn-add:hover     { background:var(--accent); transform:translateY(-1px); }
+  .btn-save    { background:var(--header1); color:#fdf6ec; box-shadow:0 3px 10px rgba(62,31,13,.3); }
+  .btn-save:hover    { background:#1a0800; transform:translateY(-1px); }
+  .btn-print   { background:var(--header2); color:#fdf6ec; }
+  .btn-print:hover   { background:var(--header1); transform:translateY(-1px); }
+  .btn-restore { background:#8b5e3c; color:#fff; }
+  .btn-restore:hover { background:#6b4020; transform:translateY(-1px); }
+  .btn-logout  { background:#888; color:#fff; }
+  .btn-logout:hover  { background:#555; transform:translateY(-1px); }
+  .ctrl-tip { font-size:11px; color:var(--text-mid); width:100%; margin-top:2px; }
+
+  /* ── VIEW BAR ── */
+  .view-bar {
+    background:var(--bg-card); border-bottom:2px dashed var(--border);
+    padding:10px 16px;
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+  }
+  body.admin-mode .view-bar { display:none; }
+  .btn-view-print { background:var(--header2); color:#fdf6ec; }
+  .btn-view-print:hover { background:var(--header1); transform:translateY(-1px); }
+  .view-info { font-size:12px; color:var(--text-mid); flex:1; }
+
+  /* ── GRID ── */
+  .grid-wrap { padding:16px 14px 10px; background:var(--bg); }
+  .sec-label {
+    font-size:11px; font-weight:700; letter-spacing:2.5px;
+    color:var(--accent); text-transform:uppercase;
+    border-left:3px solid var(--accent2); padding-left:9px;
+    margin-bottom:12px;
+  }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; }
+
+  /* ── MEMBER CARD ── */
+  .member-card {
+    display:flex; align-items:center; gap:8px;
+    background:var(--bg-card); border:1.5px solid var(--border);
+    border-radius:12px; padding:9px 11px;
+    transition:all .2s; position:relative; overflow:hidden;
+  }
+  .member-card::before {
+    content:''; position:absolute; left:0; top:0; bottom:0; width:4px;
+    background:var(--accent-light); border-radius:12px 0 0 12px; transition:background .25s;
+  }
+  .member-card:hover { border-color:var(--accent); box-shadow:0 4px 16px rgba(192,100,26,.15); transform:translateY(-1px); }
+  .member-card.is-paid { background:var(--paid-bg); border-color:var(--paid-border); }
+  .member-card.is-paid::before { background:var(--paid); }
+
+  /* SOUROV card special glow */
+  .member-card.is-sourov {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 2px var(--accent-light), 0 6px 20px rgba(192,100,26,.25) !important;
+    background: linear-gradient(135deg, #fff8f0, #fdf0e0) !important;
+  }
+  .member-card.is-sourov::before { background: linear-gradient(180deg, var(--accent), var(--accent2)) !important; }
+  .member-card.is-sourov .m-name {
+    background: linear-gradient(90deg, var(--accent), var(--accent2), #8b3010);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: nameGlow 2s ease-in-out infinite;
+  }
+  @keyframes nameGlow {
+    0%,100% { filter: brightness(1); }
+    50%     { filter: brightness(1.3); }
+  }
+
+  .m-num {
+    font-size:12px; font-weight:700; color:var(--accent);
+    background:var(--bg); border:1px solid var(--border);
+    border-radius:7px; padding:3px 7px;
+    min-width:28px; text-align:center; flex-shrink:0;
+  }
+  .member-card.is-paid .m-num { color:var(--paid); border-color:var(--paid-border); }
+
+  /* BOLD NAME */
+  .m-name {
+    flex:1; font-size:16px; font-weight:700; color:var(--text);
+    outline:none; background:transparent;
+    border-bottom:1.5px dashed transparent;
+    transition:border .15s; padding:1px 3px;
+    cursor:default; min-width:0; word-break:break-word; line-height:1.4;
+  }
+  body.admin-mode .m-name { cursor:text; }
+  body.admin-mode .m-name:focus {
+    border-bottom:1.5px solid var(--accent);
+    background:var(--bg); border-radius:4px; padding:1px 6px;
+    -webkit-text-fill-color: var(--text);
+  }
+
+  .m-amount {
+    width:68px; font-size:13px; text-align:center;
+    background:var(--bg); border:1.5px solid var(--border);
+    border-radius:8px; padding:5px 6px;
+    outline:none; font-family:'Hind Siliguri',sans-serif;
+    color:var(--accent); transition:border .2s, box-shadow .2s; flex-shrink:0;
+  }
+  .m-amount:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(192,100,26,.12); }
+  .m-amount::placeholder { color:var(--accent-light); font-size:11px; }
+  body:not(.admin-mode) .m-amount { pointer-events:none; background:var(--bg-card); color:var(--text-mid); }
+
+  .paid-badge {
+    display:none; font-size:9px; font-weight:800; letter-spacing:1.2px;
+    background:var(--paid); color:#fff;
+    padding:3px 9px; border-radius:20px;
+    text-transform:uppercase; flex-shrink:0;
+    box-shadow:0 2px 8px rgba(176,80,16,.4);
+    animation:popIn .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes popIn { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+  .member-card.is-paid .paid-badge { display:inline-flex; align-items:center; gap:3px; }
+
+  .del-btn {
+    background:none; border:none; cursor:pointer;
+    color:var(--border-dark); font-size:15px; padding:0 2px;
+    transition:color .15s; flex-shrink:0; line-height:1; display:none;
+  }
+  body.admin-mode .del-btn { display:inline; }
+  .del-btn:hover { color:#c04444; }
+
+  /* ── TOTAL BAR ── */
+  .total-bar {
+    margin:10px 14px 4px;
+    background:linear-gradient(90deg, var(--header1), var(--header2));
+    border-radius:14px; padding:14px 20px;
+    display:flex; justify-content:space-between; align-items:center;
+    box-shadow:0 6px 20px rgba(62,31,13,.3);
+  }
+  .total-label { font-size:15px; font-weight:700; color:#fdf6ec; }
+  .total-sub { font-size:11px; color:rgba(253,246,236,.6); margin-top:2px; }
+  .total-input {
+    background:rgba(253,246,236,.15); border:1.5px solid rgba(253,246,236,.3);
+    border-radius:9px; padding:7px 14px;
+    color:#fdf6ec; font-family:'Hind Siliguri',sans-serif;
+    font-size:16px; font-weight:700; text-align:center;
+    width:140px; outline:none; pointer-events:none;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background:linear-gradient(135deg, var(--header1), var(--header2));
+    padding:18px 28px; text-align:center; margin-top:12px;
+  }
+  .footer p { color:rgba(253,246,236,.72); font-size:13px; line-height:2; }
+  .footer strong { color:#f5c49a; font-size:14px; }
+
+  .last-saved {
+    text-align:center; font-size:11px; color:var(--text-light);
+    padding:6px; background:var(--bg-card);
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background:#fff; padding:0; }
+    .card { box-shadow:none; border-radius:0; max-width:100%; }
+    .controls,.view-bar,.del-btn,#save-toast,.mode-bar,.popup-overlay,.fb-status,.admin-badge,#sourov-float { display:none !important; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .member-card { break-inside:avoid; }
+    @page { margin:8mm; size:A4; }
+  }
+
+  @media (max-width:520px) {
+    .two-col { grid-template-columns:1fr; }
+    .header-org { font-size:24px; }
+    .header-event { font-size:15px; }
+  }
+
+  @keyframes shake {
+    0%,100%{transform:translateX(0)}
+    25%{transform:translateX(-8px)}
+    75%{transform:translateX(8px)}
+  }
+
+  /* ── BISMILLAH ── */
+  .bismillah {
+    background: linear-gradient(135deg, #1a0800, #3e1f0d);
+    text-align: center;
+    padding: 18px 20px 14px;
+    font-family: 'Amiri', 'Scheherazade New', serif;
+    font-size: 28px;
+    color: #f5c49a;
+    letter-spacing: 3px;
+    line-height: 1.6;
+    text-shadow: 0 2px 12px rgba(245,196,154,0.4), 0 0 30px rgba(192,100,26,0.3);
+    border-bottom: 1.5px solid rgba(245,196,154,0.2);
+    position: relative;
+  }
+  .bismillah::before,
+  .bismillah::after {
+    content: '✦';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-60%);
+    color: rgba(245,196,154,0.4);
+    font-size: 16px;
+  }
+  .bismillah::before { left: 20px; }
+  .bismillah::after  { right: 20px; }
+  .bismillah-bn {
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 13px;
+    color: rgba(245,196,154,0.65);
+    letter-spacing: 1px;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ SOUROV FLOATING NAME ═══ -->
+<div id="sourov-float">
+  <span>&nbsp;</span>
+  <span>S</span><span>O</span><span>U</span><span>R</span><span>O</span><span>V</span>
+</div>
+
+<!-- ═══ POPUPS ═══ -->
+<div class="popup-overlay" id="popup-password">
+  <div class="popup-box">
+    <div class="popup-icon">🔐</div>
+    <div class="popup-title">অ্যাডমিন লগইন</div>
+    <div class="popup-msg">অ্যাডমিন প্যানেল এক্সেস করতে পাসওয়ার্ড দিন</div>
+    <input class="popup-input" type="password" id="pw-input" placeholder="পাসওয়ার্ড লিখুন..." onkeydown="if(event.key==='Enter')checkPassword()" />
+    <div id="pw-error" style="color:#c04444;font-size:12px;margin-bottom:10px;display:none;">❌ ভুল পাসওয়ার্ড!</div>
+    <div class="popup-btns">
+      <button class="popup-btn popup-btn-confirm" onclick="checkPassword()">✅ লগইন</button>
+      <button class="popup-btn popup-btn-cancel" onclick="closePopup('popup-password')">বাতিল</button>
+    </div>
+  </div>
+</div>
+
+<div class="popup-overlay" id="popup-restore">
+  <div class="popup-box">
+    <div class="popup-icon">⚠️</div>
+    <div class="popup-title">ডিফল্টে ফিরে যাবেন?</div>
+    <div class="popup-msg">সব বর্তমান ডেটা মুছে ডিফল্ট নাম তালিকা ফিরে আসবে। Firebase-এও রিসেট হবে।</div>
+    <div class="popup-btns">
+      <button class="popup-btn popup-btn-danger" onclick="confirmRestore()">🔄 হ্যাঁ, রিসেট করুন</button>
+      <button class="popup-btn popup-btn-cancel" onclick="closePopup('popup-restore')">না, থাকুক</button>
+    </div>
+  </div>
+</div>
+
+<div class="popup-overlay" id="popup-delete">
+  <div class="popup-box">
+    <div class="popup-icon">🗑️</div>
+    <div class="popup-title">সদস্য মুছবেন?</div>
+    <div class="popup-msg" id="delete-msg">এই সদস্যকে তালিকা থেকে মুছে দেওয়া হবে।</div>
+    <div class="popup-btns">
+      <button class="popup-btn popup-btn-danger" onclick="confirmDelete()">✕ মুছুন</button>
+      <button class="popup-btn popup-btn-cancel" onclick="closePopup('popup-delete')">বাতিল</button>
+    </div>
+  </div>
+</div>
+
+<div id="save-toast">✅ ডেটা সেভ হয়েছে!</div>
+
+<!-- ═══ MODE BAR ═══ -->
+<div class="mode-bar">
+  <button class="mode-btn active" id="btn-view-mode" onclick="setViewMode()">👁️ দেখুন</button>
+  <button class="mode-btn" id="btn-admin-mode" onclick="openAdminLogin()">🔐 অ্যাডমিন</button>
+</div>
+
+<div class="card">
+
+  <!-- BISMILLAH -->
+  <div class="bismillah">
+    بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ
+    <div class="bismillah-bn">বিসমিল্লাহির রহমানির রহিম</div>
+  </div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-shine"></div>
+    <div class="fb-status"><div class="fb-dot" id="fb-dot"></div><span id="fb-label">সংযোগ হচ্ছে...</span></div>
+    <span class="admin-badge">🔐 ADMIN</span>
+    <div class="moon-ring">🌙</div>
+    <div class="header-org">স্বপ্ন সারথী যুব সংঘ</div>
+    <div class="header-area">কান্দি কাবিলা পাড়া</div>
+    <div class="header-divider"></div>
+    <div class="header-event">ঈদুল ফিতর ২০২৬ — মানবিক সহায়তা কার্যক্রম</div>
+    <div class="header-event">সেমাই ও চিনি বিতরণ উপলক্ষে চাঁদা সংগ্রহ তালিকা</div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-val" id="s-total">০</span><div class="stat-event">মোট সদস্য</div></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-val stat-warm" id="s-paid">০</span><div class="stat-event">পেমেন্ট করেছে</div></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-val" id="s-unpaid">০</span><div class="stat-event">বাকি আছে</div></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-val stat-warm" id="s-amount">০</span><div class="stat-event">সংগৃহীত টাকা</div></div>
+  </div>
+
+  <!-- VIEW BAR -->
+  <div class="view-bar">
+    <span class="view-info">👁️ দেখার মোডে আছেন — শুধু অ্যাডমিন এডিট করতে পারবে</span>
+    <button class="btn btn-view-print" onclick="window.print()">🖨️ প্রিন্ট / PDF</button>
+  </div>
+
+  <!-- ADMIN CONTROLS -->
+  <div class="controls">
+    <input class="ctrl-input" id="new-name" type="text" placeholder="নতুন নাম লিখুন..." />
+    <button class="btn btn-add"     onclick="addMember()">＋ যুক্ত করুন</button>
+    <button class="btn btn-save"    onclick="saveToFirebase()">☁️ Firebase সেভ</button>
+    <button class="btn btn-print"   onclick="window.print()">🖨️ প্রিন্ট</button>
+    <button class="btn btn-restore" onclick="showRestorePopup()">🔄 ডিফল্ট রিস্টোর</button>
+    <button class="btn btn-logout"  onclick="logout()">🚪 লগআউট</button>
+    <div class="ctrl-tip">💡 টাকার পরিমাণ দিলেই ✓ Paid হয়ে যাবে • নামে ট্যাপ করে এডিট করুন</div>
+  </div>
+
+  <!-- GRID -->
+  <div class="grid-wrap">
+    <div class="sec-label">সদস্য চাঁদা তালিকা</div>
+    <div class="two-col" id="grid"></div>
+  </div>
+
+  <!-- TOTAL -->
+  <div class="total-bar">
+    <div>
+      <div class="total-label">মোট সংগ্রহ</div>
+      <div class="total-sub" id="paid-summary">০ জন পেমেন্ট করেছে</div>
+    </div>
+    <input class="total-input" id="total-input" placeholder="০ টাকা" readonly />
+  </div>
+
+  <div class="last-saved" id="last-saved">Firebase থেকে লোড হচ্ছে...</div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>
+      <strong>স্বপ্ন সারথী যুব সংঘ</strong><br>
+      কান্দি কাবিলা পাড়া<br>
+      "একসাথে এগিয়ে চলি, সুবিধাবঞ্চিতদের পাশে থাকি"<br>
+      <strong>ঈদ মোবারক 🌙</strong>
+    </p>
+  </div>
+
+</div>
+
+<script>
+// ══════════════════════════════════
+//  SOUROV FLOATING ANIMATION
+// ══════════════════════════════════
+(function initSourov() {
+  const el = document.getElementById('sourov-float');
+  let x = Math.random() * (window.innerWidth - 200);
+  let y = Math.random() * (window.innerHeight - 60);
+  let vx = (Math.random() * 1.5 + 0.8) * (Math.random() > 0.5 ? 1 : -1);
+  let vy = (Math.random() * 1.2 + 0.6) * (Math.random() > 0.5 ? 1 : -1);
+  let frame = 0;
+  const stars = ['✨','⭐','🌟','💫','✦'];
+
+  function move() {
+    x += vx;
+    y += vy;
+    const w = window.innerWidth - 220;
+    const h = window.innerHeight - 50;
+
+    if (x <= 0 || x >= w) { vx = -vx; x = Math.max(0, Math.min(x, w)); spawnStar(); }
+    if (y <= 0 || y >= h) { vy = -vy; y = Math.max(0, Math.min(y, h)); spawnStar(); }
+
+    el.style.left = x + 'px';
+    el.style.top  = y + 'px';
+
+    // slight speed variation for organic feel
+    frame++;
+    if (frame % 90 === 0) {
+      vx += (Math.random() - 0.5) * 0.4;
+      vy += (Math.random() - 0.5) * 0.4;
+      // cap speed
+      const speed = Math.sqrt(vx*vx + vy*vy);
+      if (speed > 3) { vx = vx/speed*3; vy = vy/speed*3; }
+      if (speed < 0.5) { vx *= 1.5; vy *= 1.5; }
+    }
+
+    requestAnimationFrame(move);
+  }
+
+  function spawnStar() {
+    const s = document.createElement('div');
+    s.className = 'sourov-star';
+    s.textContent = stars[Math.floor(Math.random() * stars.length)];
+    s.style.left = (x + Math.random() * 60 - 10) + 'px';
+    s.style.top  = (y + Math.random() * 30) + 'px';
+    s.style.fontSize = (Math.random() * 10 + 8) + 'px';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 800);
+  }
+
+  el.style.left = x + 'px';
+  el.style.top  = y + 'px';
+  move();
+})();
+
+// ══════════════════════════════════
+//  MAIN APP
+// ══════════════════════════════════
+const ADMIN_PASSWORD = "185931";
+const STORAGE_KEY    = 'swapno_sarthi_v4';
+
+const DEFAULT_NAMES = [
+  "দুলু","ফেরদৌস","নাহিদ + নুর ইসলাম","আতিকুল","লাবিব (ছোট)",
+  "আশিকুর সৌরভ","মুহিন","তাহের","শরিফুল","শরিফুল (অটো)",
+  "লিংকন","হানিফ","রাকিব এস আই","রওশন","মাইদুল",
+  "আসিফ","রাসেল স্যার","এরশাদুল","মনির (ম্যানেজার)","আসাদুল",
+  "আনিসুল","রিপন","নুরনবী","জাহিদুল","জাহাঙ্গীর",
+  "সুজন","বড়","ছোট","এনামুল","রুবেল",
+  "সুমন চা","রনি","আল মামুন","মাহিন মুরাদ","সুমন",
+  "তপু","সোহান","সুপ্ত","শান্ত","ইউনুস",
+  "জুয়েল আর্মি","সামিম আর্মি","সৌরভ","ছোট সৌরভ","তাইফুর",
+  "সোহেল ব্যাপারী","সন্জু","আতোয়ার","লাবিব (বড়)","শাহিন",
+  "মশিউর","কাঠমিস্ত্রি"
+];
+
+const grid = document.getElementById('grid');
+let pendingDeleteCard = null;
+let isAdminMode = false;
+
+function toBn(n){ return String(n).replace(/[0-9]/g, d=>'০১২৩৪৫৬৭৮৯'[d]); }
+
+function isSourov(name) {
+  return /সৌরভ|sourov|sourab/i.test(name);
+}
+
+// ── FIREBASE STATUS ──
+function setFbStatus(online) {
+  document.getElementById('fb-dot').className = 'fb-dot' + (online ? ' online' : '');
+  document.getElementById('fb-label').textContent = online ? 'Firebase সংযুক্ত' : 'অফলাইন মোড';
+}
+
+// ── MODE ──
+function setViewMode() {
+  isAdminMode = false;
+  document.body.classList.remove('admin-mode');
+  document.getElementById('btn-view-mode').classList.add('active');
+  document.getElementById('btn-admin-mode').classList.remove('active');
+  grid.querySelectorAll('.m-name').forEach(el => el.contentEditable = 'false');
+}
+function setAdminMode() {
+  isAdminMode = true;
+  document.body.classList.add('admin-mode');
+  document.getElementById('btn-admin-mode').classList.add('active');
+  document.getElementById('btn-view-mode').classList.remove('active');
+  grid.querySelectorAll('.m-name').forEach(el => el.contentEditable = 'true');
+}
+function openAdminLogin() {
+  if (isAdminMode) { logout(); return; }
+  document.getElementById('pw-input').value = '';
+  document.getElementById('pw-error').style.display = 'none';
+  document.getElementById('popup-password').classList.add('active');
+  setTimeout(() => document.getElementById('pw-input').focus(), 100);
+}
+function checkPassword() {
+  if (document.getElementById('pw-input').value === ADMIN_PASSWORD) {
+    closePopup('popup-password');
+    setAdminMode();
+    showToast('🔐 অ্যাডমিন মোড চালু!');
+  } else {
+    document.getElementById('pw-error').style.display = 'block';
+    document.getElementById('pw-input').value = '';
+    document.getElementById('pw-input').focus();
+    const box = document.querySelector('#popup-password .popup-box');
+    box.style.animation = 'none';
+    setTimeout(() => box.style.animation = 'shake .3s ease', 10);
+  }
+}
+function logout() { setViewMode(); showToast('👁️ দেখার মোডে ফিরেছেন'); }
+
+// ── POPUP ──
+function closePopup(id) { document.getElementById(id).classList.remove('active'); }
+document.querySelectorAll('.popup-overlay').forEach(o => {
+  o.addEventListener('click', function(e) { if (e.target===this) this.classList.remove('active'); });
+});
+
+// ── RESTORE ──
+function showRestorePopup() { document.getElementById('popup-restore').classList.add('active'); }
+function confirmRestore() {
+  closePopup('popup-restore');
+  grid.innerHTML = '';
+  DEFAULT_NAMES.forEach(n => grid.appendChild(createCard({name: n})));
+  updateStats();
+  saveToFirebase();
+  showToast('🔄 ডিফল্ট তালিকা পুনরুদ্ধার হয়েছে!');
+}
+
+// ── DELETE ──
+function showDeletePopup(card, name) {
+  pendingDeleteCard = card;
+  document.getElementById('delete-msg').textContent = `"${name}" — এই সদস্যকে মুছে দেওয়া হবে।`;
+  document.getElementById('popup-delete').classList.add('active');
+}
+function confirmDelete() {
+  closePopup('popup-delete');
+  if (!pendingDeleteCard) return;
+  pendingDeleteCard.style.transition = 'all .2s';
+  pendingDeleteCard.style.transform = 'scale(0.88)';
+  pendingDeleteCard.style.opacity = '0';
+  setTimeout(() => { pendingDeleteCard?.remove(); pendingDeleteCard=null; updateStats(); autoSave(); }, 200);
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('save-toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── STATS ──
+function updateStats() {
+  const cards = [...grid.querySelectorAll('.member-card')];
+  let paid=0, amount=0;
+  cards.forEach(c => {
+    if (c.classList.contains('is-paid')) {
+      paid++;
+      amount += parseFloat(c.querySelector('.m-amount').value)||0;
+    }
+  });
+  document.getElementById('s-total').textContent  = toBn(cards.length);
+  document.getElementById('s-paid').textContent   = toBn(paid);
+  document.getElementById('s-unpaid').textContent = toBn(cards.length-paid);
+  document.getElementById('s-amount').textContent = toBn(amount);
+  document.getElementById('paid-summary').textContent = toBn(paid)+' জন পেমেন্ট করেছে • মোট '+toBn(amount)+' টাকা';
+  document.getElementById('total-input').value = amount > 0 ? amount : '';
+  reindex();
+}
+function reindex() {
+  grid.querySelectorAll('.member-card').forEach((c,i) => {
+    c.querySelector('.m-num').textContent = toBn(i+1);
+  });
+}
+
+// ── CREATE CARD ──
+function createCard({name='', amount='', paid=false}={}) {
+  const div = document.createElement('div');
+  const sourov = isSourov(name);
+  div.className = 'member-card' + (paid ? ' is-paid' : '') + (sourov ? ' is-sourov' : '');
+  div.innerHTML = `
+    <span class="m-num"></span>
+    <span class="m-name" contenteditable="${isAdminMode?'true':'false'}" spellcheck="false">${name}</span>
+    <input class="m-amount" type="number" placeholder="টাকা" value="${amount}" min="0"/>
+    <span class="paid-badge">✓ Paid</span>
+    <button class="del-btn" title="মুছুন">✕</button>
+  `;
+
+  const amountInput = div.querySelector('.m-amount');
+  amountInput.addEventListener('input', () => {
+    const val = parseFloat(amountInput.value)||0;
+    div.classList.toggle('is-paid', val > 0);
+    updateStats();
+  });
+
+  // Update sourov class when name changes
+  const nameEl = div.querySelector('.m-name');
+  nameEl.addEventListener('input', () => {
+    div.classList.toggle('is-sourov', isSourov(nameEl.textContent));
+  });
+
+  div.querySelector('.del-btn').addEventListener('click', () => {
+    showDeletePopup(div, nameEl.textContent.trim());
+  });
+
+  return div;
+}
+
+// ── ADD MEMBER ──
+function addMember() {
+  const input = document.getElementById('new-name');
+  const name = input.value.trim();
+  if (!name) { input.focus(); return; }
+  const card = createCard({name});
+  grid.appendChild(card);
+  card.style.animation = 'popIn .3s cubic-bezier(.34,1.56,.64,1)';
+  updateStats();
+  input.value = ''; input.focus();
+  autoSave();
+}
+document.getElementById('new-name').addEventListener('keydown', e => { if (e.key==='Enter') addMember(); });
+
+// ── FIREBASE SAVE ──
+function saveToFirebase() {
+  const members = [];
+  grid.querySelectorAll('.member-card').forEach(c => {
+    members.push({
+      name:   c.querySelector('.m-name').textContent.trim(),
+      amount: c.querySelector('.m-amount').value.trim(),
+      paid:   c.classList.contains('is-paid')
+    });
+  });
+  const data = { members, total: document.getElementById('total-input').value, savedAt: new Date().toISOString() };
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+  if (window._firebaseReady) {
+    const dbRef = window._firebaseRef(window._firebaseDb, 'swapno_sarthi/data');
+    window._firebaseSet(dbRef, data)
+      .then(() => { showToast('☁️ Firebase-এ সেভ হয়েছে!'); updateLastSaved(data.savedAt); setFbStatus(true); })
+      .catch(err => { showToast('⚠️ Firebase ব্যর্থ — লোকাল সেভ হয়েছে'); console.error(err); });
+  } else {
+    showToast('💾 লোকাল সেভ হয়েছে');
+  }
+}
+
+function updateLastSaved(isoStr) {
+  try {
+    const d = new Date(isoStr);
+    document.getElementById('last-saved').textContent = '✅ সর্বশেষ সেভ: ' + d.toLocaleString('bn-BD', {year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  } catch(e) {}
+}
+
+let autoTimer;
+function autoSave() {
+  if (!isAdminMode) return;
+  clearTimeout(autoTimer);
+  autoTimer = setTimeout(saveToFirebase, 2500);
+}
+document.addEventListener('input', () => { if (isAdminMode) autoSave(); });
+
+// ── FIREBASE LISTENER ──
+window._onFirebaseData = function(data) {
+  setFbStatus(true);
+  if (!data?.members?.length || isAdminMode) return;
+  grid.innerHTML = '';
+  data.members.forEach(m => grid.appendChild(createCard(m)));
+  if (data.total) document.getElementById('total-input').value = data.total;
+  updateStats();
+  if (data.savedAt) updateLastSaved(data.savedAt);
+};
+
+// ── INIT ──
+(function init() {
+  let loaded = false;
+  try {
+    const r = localStorage.getItem(STORAGE_KEY);
+    if (r) {
+      const saved = JSON.parse(r);
+      if (saved?.members?.length) {
+        saved.members.forEach(m => grid.appendChild(createCard(m)));
+        if (saved.total) document.getElementById('total-input').value = saved.total;
+        if (saved.savedAt) updateLastSaved(saved.savedAt);
+        updateStats();
+        loaded = true;
+        showToast('📂 ডেটা লোড হয়েছে — Firebase সিঙ্ক হচ্ছে...');
+      }
+    }
+  } catch(e) {}
+  if (!loaded) {
+    DEFAULT_NAMES.forEach(n => grid.appendChild(createCard({name: n})));
+    updateStats();
+  }
+  setTimeout(() => { if (!window._firebaseReady) setFbStatus(false); }, 3000);
+})();
+</script>
+</body>
+</html>
